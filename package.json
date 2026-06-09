@@ -1,0 +1,22 @@
+{
+  "name": "hemi-sync-portal",
+  "version": "1.0.0",
+  "description": "Premium Hemi-Sync binaural beat and Solfeggio frequency generator desktop app",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "package": "electron-packager . Hemi-Sync --platform=win32 --arch=x64 --out=dist --overwrite"
+  },
+  "keywords": [
+    "hemi-sync",
+    "binaural-beats",
+    "solfeggio",
+    "audio"
+  ],
+  "author": "Aswin",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.2.0",
+    "electron-packager": "^17.1.2"
+  }
+}

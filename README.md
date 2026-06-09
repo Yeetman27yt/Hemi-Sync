@@ -37,28 +37,56 @@ Binaural beats occur when two different tones are played in each ear. For exampl
 
 ---
 
-## 🚀 How to Run Locally
+## 🚀 How to Run the Application
 
-Since this application is built entirely on vanilla web technologies, there are no build steps or dependencies to install.
+This application is available as a **standalone Windows Desktop App** (no setup required) or as a **web application** that can be run directly in your web browser.
 
-### Method 1: Just Double-Click
-1. Download or clone this repository.
-2. Double-click the `index.html` file to launch it directly in your web browser.
+---
 
-### Method 2: Serve Locally (Recommended)
-To prevent potential browser console warnings about local file loading, serve it using a lightweight local server:
+### Option 1: Standalone Windows App (.exe) (Recommended for Non-Technical Users)
+This option requires zero configuration or command-line commands.
+1. Go to the **[Releases](https://github.com/Yeetman27yt/Hemi-Sync/releases)** section on the right-hand side of this GitHub page.
+2. Download the **`Hemi-Sync-Windows.zip`** file from the latest release.
+3. Locate the downloaded ZIP file in your downloads folder, right-click it, and select **Extract All...** to extract it.
+4. Open the extracted folder, find the **`Hemi-Sync.exe`** application icon, and double-click it to launch the portal.
+*Note: Since the app is built directly from our open-source code, Windows SmartScreen may show a warning. You can safely click "More Info" and select "Run Anyway".*
 
-#### Python
-```bash
-python -m http.server 8000
-```
-Open **[http://localhost:8000](http://localhost:8000)** in your browser.
+---
 
-#### Node.js / npm
-```bash
-npx serve .
-```
-Open **[http://localhost:3000](http://localhost:3000)** in your browser.
+### Option 2: Run in Web Browser (No Installation)
+
+#### Method A: Just Double-Click
+1. Click the green **Code** button at the top right of this page and select **Download ZIP**.
+2. Extract the downloaded ZIP file to any folder on your computer.
+3. Locate the **`index.html`** file, double-click it, and it will immediately open the portal in your default web browser (Chrome, Edge, Firefox, or Safari).
+
+#### Method B: Serve Locally (For Developers)
+To prevent potential browser console warnings about local file routing restrictions, serve it using a local HTTP server:
+* **Python**:
+  ```bash
+  python -m http.server 8000
+  ```
+  Open **[http://localhost:8000](http://localhost:8000)** in your browser.
+* **Node.js**:
+  ```bash
+  npx serve .
+  ```
+  Open **[http://localhost:3000](http://localhost:3000)** in your browser.
+
+---
+
+### Option 3: Compile Desktop App from Source (For Developers)
+If you want to modify the source code and rebuild the Windows desktop app yourself:
+1. Make sure you have **Node.js** installed.
+2. Open your terminal in the project directory and install the builder dependencies:
+   ```bash
+   npm install
+   ```
+3. Compile the application:
+   ```bash
+   npm run package
+   ```
+   The compiled `.exe` folder will be generated in the `dist/Hemi-Sync-win32-x64/` directory.
 
 ---
 
