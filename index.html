@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hemi-Sync | Brainwave Entrainment & Binaural Beat Synthesizer</title>
+  <meta name="description" content="Synchronize your brain hemispheres with this premium Hemi-Sync binaural beat generator. Adjust individual ear hertz, explore brainwave presets, and mix soothing background noise.">
+  
+  <!-- Google Fonts for premium typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Ambient background glow elements -->
+  <div class="ambient-glow-container">
+    <div class="glow-orb glow-left" id="glowLeft"></div>
+    <div class="glow-orb glow-right" id="glowRight"></div>
+  </div>
+
+  <div class="app-container">
+    <header class="app-header">
+      <div class="header-logo">
+        <svg viewBox="0 0 100 100" class="logo-icon" aria-hidden="true">
+          <circle cx="50" cy="50" r="45" stroke="url(#logoGrad)" stroke-width="3" fill="none"/>
+          <path d="M30,50 Q40,30 50,50 T70,50" stroke="#00f2fe" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M30,50 Q40,70 50,50 T70,50" stroke="#ff007f" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <defs>
+            <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00f2fe" />
+              <stop offset="100%" stop-color="#ff007f" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="logo-text">
+          <h1>HEMI-SYNC</h1>
+          <p class="subtitle">Hemispheric Synchronization Portal</p>
+        </div>
+      </div>
+      
+      <div class="headphone-banner">
+        <svg class="icon-headphones" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+          <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
+        </svg>
+        <span>Stereo Headphones Required</span>
+      </div>
+    </header>
+
+    <main class="dashboard-grid">
+      <!-- Visualizer and Core Telemetry Card -->
+      <section class="card visualizer-card" aria-labelledby="visualizer-heading">
+        <h2 id="visualizer-heading" class="sr-only">Hemi-Sync Visualizer</h2>
+        <div class="telemetry-grid">
+          <div class="telemetry-item">
+            <span class="telemetry-label">LEFT EAR</span>
+            <span class="telemetry-value text-cyan" id="valTelemetryLeft">523.0 Hz</span>
+          </div>
+          <div class="telemetry-item beat-telemetry">
+            <span class="telemetry-label">BRAINWAVE FREQUENCY</span>
+            <span class="telemetry-value text-gold" id="valTelemetryBeat">10.0 Hz</span>
+            <span class="telemetry-sub" id="valTelemetryState">ALPHA (Relaxed Focus)</span>
+          </div>
+          <div class="telemetry-item">
+            <span class="telemetry-label">RIGHT EAR</span>
+            <span class="telemetry-value text-magenta" id="valTelemetryRight">533.0 Hz</span>
+          </div>
+        </div>
+
+        <div class="canvas-container">
+          <canvas id="visualizerCanvas" width="800" height="280" aria-label="Audio waveform visualization showing left and right wave interactions"></canvas>
+          
+          <div class="hemispheres-container">
+            <div class="hemisphere left-hemisphere" id="hemiLeft" aria-label="Left brain hemisphere indicator">
+              <span class="hemi-tag">L</span>
+            </div>
+            <div class="hemisphere right-hemisphere" id="hemiRight" aria-label="Right brain hemisphere indicator">
+              <span class="hemi-tag">R</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tone Generator Control Panel Card -->
+      <section class="card controls-card" aria-labelledby="controls-heading">
+        <h2 id="controls-heading" class="card-title">Frequency Modulator</h2>
+        
+        <div class="slider-columns">
+          <!-- Left Channel Card -->
+          <div class="channel-control-panel left-panel">
+            <div class="channel-header">
+              <h3>Left Channel</h3>
+              <div class="hertz-display text-cyan">
+                <input type="number" id="numLeftHz" value="523" min="20" max="1000" step="0.1" aria-label="Left ear frequency in hertz">
+                <span>Hz</span>
+              </div>
+            </div>
+            
+            <div class="slider-wrapper">
+              <input type="range" id="rangeLeftHz" min="20" max="1000" step="0.1" value="523" class="neon-slider slider-cyan" aria-label="Left ear frequency slider">
+            </div>
+
+            <div class="fine-tune-buttons">
+              <button class="btn-tune btn-cyan-dim" id="btnLeftDec10" aria-label="Decrease left frequency by 10 Hz">-10</button>
+              <button class="btn-tune btn-cyan-dim" id="btnLeftDec1" aria-label="Decrease left frequency by 1 Hz">-1</button>
+              <button class="btn-tune btn-cyan-dim" id="btnLeftInc1" aria-label="Increase left frequency by 1 Hz">+1</button>
+              <button class="btn-tune btn-cyan-dim" id="btnLeftInc10" aria-label="Increase left frequency by 10 Hz">+10</button>
+            </div>
+          </div>
+
+          <!-- Lock/Sync Controller in the Center -->
+          <div class="sync-lock-connector">
+            <div class="connector-line"></div>
+            <button class="btn-sync-lock locked" id="btnSyncLock" aria-label="Link sliders to adjust frequencies together" aria-pressed="true">
+              <svg class="icon-unlocked" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0 1 9.9-1"/>
+              </svg>
+              <svg class="icon-locked" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+              <span class="sync-status-text">LINKED</span>
+            </button>
+            <div class="connector-line"></div>
+          </div>
+
+          <!-- Right Channel Card -->
+          <div class="channel-control-panel right-panel">
+            <div class="channel-header">
+              <h3>Right Channel</h3>
+              <div class="hertz-display text-magenta">
+                <input type="number" id="numRightHz" value="533" min="20" max="1000" step="0.1" aria-label="Right ear frequency in hertz">
+                <span>Hz</span>
+              </div>
+            </div>
+            
+            <div class="slider-wrapper">
+              <input type="range" id="rangeRightHz" min="20" max="1000" step="0.1" value="533" class="neon-slider slider-magenta" aria-label="Right ear frequency slider">
+            </div>
+
+            <div class="fine-tune-buttons">
+              <button class="btn-tune btn-magenta-dim" id="btnRightDec10" aria-label="Decrease right frequency by 10 Hz">-10</button>
+              <button class="btn-tune btn-magenta-dim" id="btnRightDec1" aria-label="Decrease right frequency by 1 Hz">-1</button>
+              <button class="btn-tune btn-magenta-dim" id="btnRightInc1" aria-label="Increase right frequency by 1 Hz">+1</button>
+              <button class="btn-tune btn-magenta-dim" id="btnRightInc10" aria-label="Increase right frequency by 10 Hz">+10</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Presets and Educational Card -->
+      <section class="card presets-card" aria-labelledby="presets-heading">
+        <h2 id="presets-heading" class="card-title">Entrainment & Healing Presets</h2>
+        
+        <div class="presets-container-split">
+          <!-- Left Column: Brainwave States (Binaural Beats) -->
+          <div class="presets-sub-section">
+            <h3>Brainwave Synchronization</h3>
+            <p class="presets-intro">Select a target brainwave state. This alters the frequency difference between left and right channels.</p>
+            
+            <div class="presets-grid">
+              <button class="btn-preset active" id="presetAlpha" data-diff="10" aria-pressed="true">
+                <div class="preset-name">Alpha</div>
+                <div class="preset-freq">10 Hz</div>
+                <div class="preset-desc">Relaxed Focus & Calm</div>
+              </button>
+              
+              <button class="btn-preset" id="presetTheta" data-diff="6" aria-pressed="false">
+                <div class="preset-name">Theta</div>
+                <div class="preset-freq">6 Hz</div>
+                <div class="preset-desc">Meditation & Dreaming</div>
+              </button>
+    
+              <button class="btn-preset" id="presetDelta" data-diff="2.5" aria-pressed="false">
+                <div class="preset-name">Delta</div>
+                <div class="preset-freq">2.5 Hz</div>
+                <div class="preset-desc">Deep Sleep & Healing</div>
+              </button>
+    
+              <button class="btn-preset" id="presetBeta" data-diff="20" aria-pressed="false">
+                <div class="preset-name">Beta</div>
+                <div class="preset-freq">20 Hz</div>
+                <div class="preset-desc">Active Thinking & Focus</div>
+              </button>
+    
+              <button class="btn-preset" id="presetGamma" data-diff="40" aria-pressed="false">
+                <div class="preset-name">Gamma</div>
+                <div class="preset-freq">40 Hz</div>
+                <div class="preset-desc">Peak Concentration</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Column: Solfeggio Healing Carriers -->
+          <div class="presets-sub-section">
+            <h3>Solfeggio Healing Tones</h3>
+            <p class="presets-intro">Select a carrier frequency. This alters the base central pitch while preserving your active brainwave state.</p>
+            
+            <div class="solfeggio-grid">
+              <button class="btn-solfeggio" id="solfeggio174" data-carrier="174" aria-pressed="false">
+                <div class="solfeggio-name">174 Hz</div>
+                <div class="solfeggio-desc">Relieve Pain & Tension</div>
+              </button>
+              <button class="btn-solfeggio" id="solfeggio285" data-carrier="285" aria-pressed="false">
+                <div class="solfeggio-name">285 Hz</div>
+                <div class="solfeggio-desc">Heal Tissues & Organs</div>
+              </button>
+              <button class="btn-solfeggio" id="solfeggio396" data-carrier="396" aria-pressed="false">
+                <div class="solfeggio-name">396 Hz</div>
+                <div class="solfeggio-desc">Liberate Guilt & Fear</div>
+              </button>
+              <button class="btn-solfeggio" id="solfeggio417" data-carrier="417" aria-pressed="false">
+                <div class="solfeggio-name">417 Hz</div>
+                <div class="solfeggio-desc">Cleanse Negativity</div>
+              </button>
+              <button class="btn-solfeggio active" id="solfeggio528" data-carrier="528" aria-pressed="true">
+                <div class="solfeggio-name">528 Hz</div>
+                <div class="solfeggio-desc">Transformation & DNA</div>
+              </button>
+              <button class="btn-solfeggio" id="solfeggio639" data-carrier="639" aria-pressed="false">
+                <div class="solfeggio-name">639 Hz</div>
+                <div class="solfeggio-desc">Harmony & Connection</div>
+              </button>
+              <button class="btn-solfeggio" id="solfeggio741" data-carrier="741" aria-pressed="false">
+                <div class="solfeggio-name">741 Hz</div>
+                <div class="solfeggio-desc">Awaken Intuition & Det</div>
+              </button>
+              <button class="btn-solfeggio" id="solfeggio852" data-carrier="852" aria-pressed="false">
+                <div class="solfeggio-name">852 Hz</div>
+                <div class="solfeggio-desc">Return to Spiritual Order</div>
+              </button>
+              <button class="btn-solfeggio" id="solfeggio963" data-carrier="963" aria-pressed="false">
+                <div class="solfeggio-name">963 Hz</div>
+                <div class="solfeggio-desc">Divine Consciousness</div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ambient Soundscapes Mixer Card -->
+      <section class="card mixer-card" aria-labelledby="mixer-heading">
+        <h2 id="mixer-heading" class="card-title">Ambient Mixer</h2>
+        <p class="mixer-intro">Mix background textures to mask the raw frequency hum and make the auditory session more comfortable.</p>
+        
+        <div class="mixer-controls">
+          <div class="noise-selector">
+            <label for="selectNoiseType" class="selector-label">Texture Type</label>
+            <div class="custom-select-wrapper">
+              <select id="selectNoiseType" aria-label="Select background noise type">
+                <option value="none">None (Pure Tones)</option>
+                <option value="pink">Pink Noise (Gentle waterfall)</option>
+                <option value="brown" selected>Brown Noise (Deep ocean rumble)</option>
+                <option value="white">White Noise (Static hum)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="mixer-volume-panel">
+            <div class="volume-header">
+              <span>Texture Volume</span>
+              <span id="txtNoiseVol">30%</span>
+            </div>
+            <input type="range" id="rangeNoiseVol" min="0" max="1" step="0.01" value="0.3" class="neon-slider slider-gold" aria-label="Texture volume slider">
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Master Session Control Center -->
+    <footer class="session-control-bar">
+      <button class="btn-master-play btn-glow" id="btnPlayPause" aria-label="Start audio engine and play tones">
+        <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor">
+          <polygon points="5 3 19 12 5 21 5 3"/>
+        </svg>
+        <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor">
+          <rect x="6" y="4" width="4" height="16" rx="1"/>
+          <rect x="14" y="4" width="4" height="16" rx="1"/>
+        </svg>
+        <span id="btnPlayPauseText">START SESSION</span>
+      </button>
+
+      <div class="master-volume-control">
+        <label for="rangeMasterVol" class="master-vol-label">
+          <svg class="icon-volume" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          </svg>
+          <span>MASTER VOLUME</span>
+        </label>
+        <input type="range" id="rangeMasterVol" min="0" max="1" step="0.01" value="0.7" class="neon-slider" aria-label="Master volume slider">
+        <span class="master-vol-val" id="txtMasterVol">70%</span>
+      </div>
+
+      <div class="engine-telemetry-badge" id="badgeEngineStatus">
+        <span class="status-indicator-dot red"></span>
+        <span class="status-text">OFFLINE</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
